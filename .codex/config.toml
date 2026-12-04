@@ -1,0 +1,16 @@
+[mcp_servers.gamego_godot]
+command = "node"
+args = ["--input-type=module", "--eval", '''
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const plugin = path.join(process.env.APPDATA, 'ohmygame', 'data', 'plugin-store',
+  'packages', 'ohmygame', 'godot', '1.0.3', 'native', 'mcp.mjs');
+process.env.OHMYGAME_GODOT_SETTING = process.env.GODOT_PATH || path.join(
+  process.env.LOCALAPPDATA, 'Programs', 'GameGo-Godot', '4.7.2', 'Godot_v4.7.2-stable_win64.exe');
+await import(pathToFileURL(plugin));
+''']
+startup_timeout_sec = 90
+
+[mcp_servers.gamego_godot.env]
+npm_config_registry = "https://registry.npmjs.org/"

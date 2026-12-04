@@ -1,0 +1,6 @@
+/build/
+/game/.godot/
+/game/.ohmygame/*
+!/game/.ohmygame/settings.json
+*.keystore
+*.jks
